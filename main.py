@@ -23,7 +23,7 @@ for livro in acervo_livros:
 
 # Menu principal
 def menu_principal():
-
+    
     Sistema_ativo = True
 
     print("\n Biblioteca São Pedro")
@@ -80,9 +80,9 @@ def menu_principal():
             print(acervo_livros)
 
         elif opcao == "8":
-
+           
             print("Encerrando o sistema...")
-            break
+            return
 
         else:
 
