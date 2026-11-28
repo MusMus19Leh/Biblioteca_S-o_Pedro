@@ -20,4 +20,4 @@ estados_aceitos = (
 # Lista 
 acervo_livros = []
 # controle por isbns já cadastrados 
-isbns_cadastrados = []
+isbns_cadastrados = set()
