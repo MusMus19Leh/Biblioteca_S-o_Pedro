@@ -131,7 +131,7 @@ def listar_livros(acervo_livros):
         if len(titulo) > 25:
             titulo = titulo[:22] + "..."
 
-        print(f"{livro['codigo']:<10} {['titulo']:<20} {livro['autor']:< 20} {livro['genero']:<20} R$ {livro['preco']:<9.2f} {livro['quantidade']:<10}")
+        print(f"{livro['codigo']:<10} {'titulo':<28} {livro['autor']:< 20} {livro['genero']:<20} R$ {livro['preco']:<9.2f} {livro['quantidade']:<10}")
 
 
  # Requisito 5 - Buscar livro
