@@ -393,7 +393,7 @@ def excluir_livro(acervo_livros, isbn_cadastrados):
 
     while True:
 
-        confirmacao = input("Deseja excluir o livro? (S/N):").strip().lower()
+        confirmacao = input("Deseja excluir o livro? (S/N):").strip().upper()
         if confirmacao == "S":
 
             isbn = livro["isbn"]
