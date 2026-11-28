@@ -1,1 +1,12 @@
-[]
+[
+    {
+        "codigo": 1,
+        "titulo": "PouPay",
+        "autor": "Frank",
+        "isbn": "1234567891234",
+        "genero": "Aventura",
+        "estado": "Seminovos",
+        "preco": 20.0,
+        "quantidade": 60
+    }
+]
