@@ -327,8 +327,8 @@ def registrar_venda(acervo_livros):
         if str(livro["codigo"]).lower() == codigo_buscar.lower():
 
             print("Livro:", livro["titulo"])
-            print("Preço", livro["preco"])
-            print("Estado", f"{livro["estado"]:2.f}")
+            print(f"Preço:R$, {livro["preco"]:.2f}")
+            print("Estado:", {livro["estado"]})
             print("Estoque disponível:", livro["quantidade"])
 
             if livro["quantidade"] == 0:

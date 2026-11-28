@@ -1,13 +1,13 @@
 [
     {
         "codigo": 1,
-        "titulo": "PouPay",
-        "autor": "Frank",
-        "isbn": "1234567891234",
+        "titulo": "Popeye",
+        "autor": "Elzie Crisler Segar",
+        "isbn": "9788578367503",
         "genero": "Aventura",
         "estado": "Seminovos",
-        "preco": 20.0,
-        "quantidade": 60
+        "preco": 40.5,
+        "quantidade": 100
     },
     {
         "codigo": 2,
