@@ -383,7 +383,7 @@ def excluir_livro(acervo_livros, isbn_cadastrados):
             if str(livro["codigo"]).lower() == codigo_busca:
                 livro_encontrado = livro
                 break
-        if livro_encontrado in None:
+        if livro_encontrado is None:
             print("Livro não encontrado...")
             return
         print("Livro encontrado:",livro_encontrado["titulo"])
