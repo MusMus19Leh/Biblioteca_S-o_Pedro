@@ -1,9 +1,7 @@
 from Dados.dados import (
     acervo_livros, 
     isbns_cadastrados,
-    generos_aceitos,
-    estados_aceitos
-    )
+)
 
 from Dados.acervo import carregar_acervo, salvar_acervo
 
@@ -24,16 +22,16 @@ for livro in acervo_livros:
 # Menu principal
 def menu_principal():
     
-    Sistema_ativo = True
+    sistema_ativo = True
 
     print("\n Biblioteca São Pedro")
 
-    if acervo_livros == []:
-     print("O acervo está em branco")
+    if not acervo_livros:
+        print("O acervo está em branco")
     else:
-     print("Acervo carregado!")    
+        print("Acervo carregado!")    
     
-    while Sistema_ativo:
+    while sistema_ativo:
 
         print("\n===== SEBO DE LIVROS =====")
         print("1 - Cadastrar livro")
@@ -82,6 +80,7 @@ def menu_principal():
         elif opcao == "8":
            
             print("Encerrando o sistema...")
+            sistema_ativo = False
             return
 
         else:
