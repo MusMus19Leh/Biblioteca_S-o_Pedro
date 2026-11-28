@@ -126,12 +126,12 @@ def listar_livros(acervo_livros):
     print("-" * 100)
 
     for livro in acervo_livros:
-        titulo = livro["título"]
+        titulo = livro["titulo"]
 
         if len(titulo) > 25:
             titulo = titulo[:22] + "..."
 
-        print(f"{livro['código']:<10} {['título']:<20} {livro['autor']:< 20} {livro['gênero']:<20} R$ {livro['preço']:<9.2f} {livro['quantidade']:<10}")
+        print(f"{livro['codigo']:<10} {['titulo']:<20} {livro['autor']:< 20} {livro['genero']:<20} R$ {livro['preco']:<9.2f} {livro['quantidade']:<10}")
 
 
  # Requisito 5 - Buscar livro
