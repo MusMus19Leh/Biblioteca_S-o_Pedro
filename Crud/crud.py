@@ -463,6 +463,6 @@ def relatorios(acervo_livros):
     print("\nValor total do acervo")
 
     valor_total = sum(
-        livro["preco"] * livro["qunatidade"] for livro in acervo_livros
+        livro["preco"] * livro["quantidade"] for livro in acervo_livros
     )
     print(f"Valor total: R$ {valor_total:.2f}")
