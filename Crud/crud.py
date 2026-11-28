@@ -156,9 +156,7 @@ def buscar_livro(acervo_livros):
 
     elif opcao_busca == "2":
 
-        titulo_busca = input(
-            "Digite o título ou parte dele: "
-        ).strip().lower()
+        titulo_busca = input("Digite o título ou parte dele: ").strip().lower()
 
         if titulo_busca == "":
             print("Digite um título válido.")
@@ -175,7 +173,7 @@ def buscar_livro(acervo_livros):
         print("Livros encontrados:")
         print("\n")
         
-        for livro in acervo_livros:
+        for livro in encontrados:
             print("Código:", livro["codigo"])
             print("Título:", livro["titulo"])
             print("Autor:", livro["autor"])
