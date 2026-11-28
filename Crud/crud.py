@@ -376,13 +376,20 @@ def excluir_livro(acervo_livros, isbn_cadastrados):
     print("Excluir livro")
 
     try:
-        codigo_busca = input("Digite o codigo do livro:").strip().lower()
+        codigo_busca = input("Digite o codigo do livro:").strip()
+        
+        livro_encontrado = None
+        for livro in acervo_livros:
+            if str(livro["codigo"]).lower() == codigo_busca:
+                livro_encontrado = livro
+                break
+        if livro_encontrado in None:
+            print("Livro não encontrado...")
+            return
+        print("Livro encontrado:",livro_encontrado["titulo"])
+
     except ValueError:
         print("Digite um código válido para excluir livro: ")
-
-    for livro in acervo_livros:
-        if str(livro["codigo"]).lower() == codigo_busca:
-            print("Livro encontado:", livro["titulo"])
 
     while True:
 
