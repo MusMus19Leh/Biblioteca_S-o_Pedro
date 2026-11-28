@@ -343,7 +343,7 @@ def registrar_venda(acervo_livros):
                 if quantidade_vendida <= 0:
                     print("A quantidade vendida deve ser maior que zero.")
 
-                elif quantidade_vendida > livro["quantidade "]:
+                elif quantidade_vendida > livro["quantidade"]:
                     print("Estoque insuficiente.")
 
                 else:
