@@ -8,15 +8,5 @@
         "estado": "Seminovos",
         "preco": 40.5,
         "quantidade": 38
-    },
-    {
-        "codigo": 2,
-        "titulo": "tuio",
-        "autor": "Gloria",
-        "isbn": "1472583690147",
-        "genero": "Aventura",
-        "estado": "Novos",
-        "preco": 10.0,
-        "quantidade": 72
     }
 ]

@@ -453,7 +453,7 @@ def relatorios(acervo_livros):
     print("\nQuantidade de títulos por gênero")
     quantidade_generos = {
         genero: sum(
-            1 for livro in acervo_livros if livro["geneoro"] == genero
+            1 for livro in acervo_livros if livro["genero"] == genero
         )
         for genero in generos_aceitos
     }
