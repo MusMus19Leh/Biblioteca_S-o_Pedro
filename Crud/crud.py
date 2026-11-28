@@ -352,7 +352,7 @@ def registrar_venda(acervo_livros):
             except ValueError:
                 print("Digite uma quantidade válida:")
 
-        valor_total = livro["preço"] * quantidade_vendida
+        valor_total = livro["preco"] * quantidade_vendida
 
         if livro["estado"].lower() == "regular":
             valor_total = valor_total * 0.80
