@@ -126,6 +126,7 @@
         border-radius: 12px;
         padding: 30px;
         max-width: 850px;
+        margin: 0 auto;
     }
 
     .form-header {
