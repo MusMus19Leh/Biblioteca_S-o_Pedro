@@ -42,13 +42,34 @@
                 <h2>350</h2>
                 <p>Exemplares no acervo</p>
             </div>
-            
+
             <div class="card">
                 <span>Vendas realizadas</span>
                 <h2>45</h2>
                 <p>Vendas registradas</p>
             </div>
         </section>  
+
+        <section class="recent-activities">
+             <h2>Atividades recentes</h2>
+            <p>Acompanhe as últimas movimentações da biblioteca.</p>
+
+            <div class="activity">
+                <div>
+                    <h3>Cadastro de livro</h3>
+                    <p>Um novo livro foi adicionado ao acervo.</p>
+                </div>
+                <span>Exemplo</span>
+            </div>
+
+            <div class="activity">
+                <div>
+                    <h3>Registro de venda</h3>
+                    <p>Uma venda foi registrada no sistema.</p>
+                </div>
+                <span>Exemplo</span>
+            </div>
+        </section>
     </main>     
 </div>
 
@@ -135,5 +156,47 @@ nav a:hover {
 .card p{
     font-size: 13px;
     color: var(--marrom-suave);
+}
+.card{
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.card:hover{
+    transform: translateY(-4px);
+    box-shadow: 0 5px 15px rgba(89, 59, 50, 0.12);
+}
+.recent-activities{
+    margin-top: 35px;
+}
+.recent-activities h2{
+    font-size: 22px;
+    margin-bottom: 8px;
+}
+.recent-activities > p{
+    color:var(--marrom-suave);
+    font-size: 14px;
+    margin-bottom: 20px;
+}
+.activity{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: var(--marfim);
+    border: 1px solidvar(--borda);
+    border-radius: 10px;
+    padding: 18px 22px;
+    margin-bottom: 12px;
+}
+.activity h3{
+    font-size: 16px;
+    margin-bottom: 5px;
+}
+.activity p{
+    color: var(--marrom-suave);
+    font-size: 13px;
+}
+.activity span{
+    color: var(--rosa-antigo);
+    font-size: 12px;
+    font-weight: bold;
 }
 </style>
