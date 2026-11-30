@@ -2,7 +2,6 @@
 <script lang="ts">
     import { onMount } from 'svelte';
 
-    // Estrutura dos livros
     interface Livro {
         codigo: number;
         titulo: string;
@@ -36,6 +35,11 @@
         erro?: string;
     }
 
+    interface ResultadoExclusao {
+        mensagem?: string;
+        erro?: string;
+    }
+
     let livros = $state<Livro[]>([]);
     let generos = $state<string[]>([]);
     let estados = $state<string[]>([]);
@@ -59,7 +63,6 @@
         quantidade: ''
     });
 
-    // Filtrar livros pela pesquisa
     let livrosFiltrados = $derived(
         livros.filter((livro) => {
             const pesquisa = busca.toLowerCase().trim();
@@ -163,7 +166,6 @@
                 );
             }
 
-            // Atualizar o livro na tabela
             livros = livros.map((livro) =>
                 livro.codigo === resultado.livro.codigo
                     ? resultado.livro
@@ -171,6 +173,8 @@
             );
 
             fecharEdicao();
+
+            window.alert('Livro atualizado com sucesso!');
 
         } catch (falha) {
             if (falha instanceof Error) {
@@ -180,6 +184,47 @@
             }
         } finally {
             salvando = false;
+        }
+    }
+
+    // Excluir um livro do acervo
+    async function excluirLivro(livro: Livro) {
+        const confirmar = window.confirm(
+            `Deseja realmente excluir o livro "${livro.titulo}"?`
+        );
+
+        if (!confirmar) {
+            return;
+        }
+
+        try {
+            const resposta = await fetch(
+                `http://127.0.0.1:5000/livros/${livro.codigo}`,
+                {
+                    method: 'DELETE'
+                }
+            );
+
+            const resultado: ResultadoExclusao = await resposta.json();
+
+            if (!resposta.ok) {
+                throw new Error(
+                    resultado.erro || 'Não foi possível excluir o livro.'
+                );
+            }
+
+            livros = livros.filter(
+                (item) => item.codigo !== livro.codigo
+            );
+
+            window.alert('Livro excluído com sucesso!');
+
+        } catch (falha) {
+            if (falha instanceof Error) {
+                window.alert(falha.message);
+            } else {
+                window.alert('Ocorreu um erro ao excluir o livro.');
+            }
         }
     }
 </script>
@@ -275,7 +320,10 @@
                                     Editar
                                 </button>
 
-                                <button class="btn-delete" disabled>
+                                <button
+                                    class="btn-delete"
+                                    onclick={() => excluirLivro(livro)}
+                                >
                                     Excluir
                                 </button>
                             </td>
@@ -347,9 +395,10 @@
                         <input
                             id="isbn"
                             type="text"
-                            oninput={(event) => console.log(event.currentTarget.value)}
                             bind:value={livroEditando.isbn}
-                            pattern="[0-9]"
+                            maxlength="13"
+                            minlength="13"
+                            pattern="[0-9]{13}"
                             title="Digite exatamente 13 números, sem hífen ou espaço."
                             required
                         />
@@ -560,12 +609,6 @@
 
     .btn-delete:hover {
         background-color: #B56F7A;
-    }
-
-    .btn-edit:disabled,
-    .btn-delete:disabled {
-        opacity: 0.6;
-        cursor: not-allowed;
     }
 
     .stock-low {
