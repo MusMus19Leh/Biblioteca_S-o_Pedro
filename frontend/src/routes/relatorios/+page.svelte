@@ -217,7 +217,7 @@
     font-size: 13px;
 }
 .stock-warning > span{
-    color: var(--rosa-antigo);
+    color: var(--rosa-antigo);    
     font-size: 13px;
     font-weight: bold;
 }
