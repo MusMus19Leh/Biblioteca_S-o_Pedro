@@ -8,5 +8,15 @@
         "estado": "Seminovos",
         "preco": 40.5,
         "quantidade": 15
+    },
+    {
+        "codigo": 2,
+        "titulo": "O Pequeno Príncipe",
+        "autor": "Antoine de Saint-Exupéry",
+        "isbn": "9788535902778",
+        "genero": "Fantasia",
+        "estado": "Novos",
+        "preco": 65.0,
+        "quantidade": 160
     }
 ]
