@@ -1,4 +1,3 @@
-
 <svelte:head>
     <title>Acervo | Biblioteca São Pedro</title>
     <meta
@@ -36,6 +35,7 @@
                 <th>Estado</th>
                 <th>Preço</th>
                 <th>Quantidade</th>
+                <th>Ações</th>
             </tr>
         </thead>
 
@@ -48,10 +48,24 @@
                 <td>Romance</td>
                 <td>Bom</td>
                 <td>R$ 35,00</td>
-                <td>1</td>
+                <td>
+                    <span class="stock-low">1</span>
+                </td>
+                <td class="actions">
+                    <button class="btn-edit">Editar</button>
+                    <button class="btn-delete">Excluir</button>
+                </td>
+            </tr>
+            <tr>
+                <td colspan="9" class="empty-state">
+                    Nenhum livo encontrado.
+                </td>
             </tr>
         </tbody>
     </table>
+    <div class="table-footer">
+        <p>Exibindo 1 livro cadastrado.</p>
+    </div>
 </section>
 </main>
 
@@ -114,5 +128,91 @@
 .btn-cadastrar:hover {
     background-color: var(--marrom-suave);
 }
-  
+
+.table-container {
+    background-color: var(--marfim);
+    border: 1px solid var(--borda);
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+thead {
+    background-color: var(--marrom-cafe);
+    color: var(--marfim);
+}
+
+th {
+    padding: 16px 12px;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+td {
+    padding: 16px 12px;
+    font-size: 13px;
+    border-bottom: 1px solid var(--borda);
+}
+
+tbody tr:hover {
+    background-color: var(--amarelo-creme);
+}
+
+tbody tr:last-child td {
+    border-bottom: none;
+}
+.actions {
+    display: flex;
+    gap: 8px;
+}
+.btn-edit,
+.btn-delete {
+    border: none;
+    padding: 8px 12px;
+    border-radius: 6px;
+    color: var(--marfim);
+    font-size: 12px;
+    font-weight: bold;
+    cursor: pointer;
+}
+.btn-edit {
+    background-color: var(--marrom-suave);
+}
+.btn-edit:hover {
+    background-color: var(--marrom-cafe);
+}
+.btn-delete {
+    background-color: var(--rosa-antigo);
+}
+.btn-delete:hover {
+    background-color: #B56F7A;
+}
+.stock-low{
+    display: inline-block;
+    background-color: var(--rosa-claro);
+    color: var(--marrom-cafe);
+    padding: 5px 10px;
+    border-radius: 6px;
+    font-weight: bold;
+    font-size: 12px; 
+}
+.empty-state {
+    text-align: center;
+    padding: 30px;
+    color: var(--marrom-suave);
+    font-size: 14px;
+    font-style: italic;
+}
+.table-footer {
+    padding: 16px 20px;
+    border-top: 1px solid var(--borda);
+    background-color: var(--marfim);
+    color: var(--marrom-suave);
+    font-size: 13px;
+}
 </style>
