@@ -320,7 +320,7 @@
                 </button>
             </header>
 
-            <form onsubmit={salvarEdicao}>
+            <form onsubmit={salvarEdicao} novalidate>
                 <div class="form-grid">
                     <div class="form-group">
                         <label for="titulo">Título</label>

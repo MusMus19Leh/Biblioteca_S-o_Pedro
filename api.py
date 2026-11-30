@@ -213,6 +213,36 @@ def editar_livro_api(codigo):
     }), 200
 
 
+# Excluir um livro cadastrado
+@app.route("/livros/<int:codigo>", methods=["DELETE"])
+def excluir_livro_api(codigo):
+
+    # Procurar o livro pelo código
+    livro_encontrado = next(
+        (livro for livro in acervo_livros if livro["codigo"] == codigo),
+        None
+    )
+
+    if livro_encontrado is None:
+        return jsonify({"erro": "Livro não encontrado."}), 404
+
+    # Guardar o ISBN antes de excluir
+    isbn = livro_encontrado["isbn"]
+
+    # Remover o livro do acervo
+    acervo_livros.remove(livro_encontrado)
+
+    # Atualizar os ISBNs cadastrados
+    isbns_cadastrados.discard(isbn)
+
+    # Salvar as alterações
+    salvar_acervo(acervo_livros)
+
+    return jsonify({
+        "mensagem": "Livro excluído com sucesso!"
+    }), 200
+
+
 # Iniciar o servidor da API
 if __name__ == "__main__":
     app.run(debug=True, port=5000)
