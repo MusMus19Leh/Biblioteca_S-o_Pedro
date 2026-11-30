@@ -1,0 +1,37 @@
+
+/* Identidade visual - Biblioteca São Pedro */
+
+:root {
+    /* Cores principais */
+    --marrom-cafe: #593B32;
+    --amarelo-creme: #F5EBD2;
+    --rosa-antigo: #C98791;
+    --marfim: #FFFDF7;
+
+    /* Cores complementares */
+    --marrom-suave: #765B4D;
+    --rosa-claro: #E8C9CD;
+    --borda: #E5D8C5;
+
+    /* Tipografia */
+    --fonte-titulos: Georgia, serif;
+    --fonte-textos: Arial, sans-serif;
+}
+
+/* Configurações gerais */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: var(--amarelo-creme);
+    color: var(--marrom-cafe);
+    font-family: var(--fonte-textos);
+}
+
+h1, h2, h3, h4 {
+    font-family: var(--fonte-titulos);
+}
