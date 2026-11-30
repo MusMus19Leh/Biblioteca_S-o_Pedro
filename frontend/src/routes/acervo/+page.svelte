@@ -189,6 +189,10 @@
 
     // Excluir um livro do acervo
     async function excluirLivro(livro: Livro) {
+
+        // Mostrar no console qual livro foi selecionado
+        console.log("Livro selecionado:", livro);
+
         const confirmar = window.confirm(
             `Deseja realmente excluir o livro "${livro.titulo}"?`
         );

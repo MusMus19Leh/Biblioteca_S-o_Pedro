@@ -1,15 +1,5 @@
 [
     {
-        "codigo": 1,
-        "titulo": "Popeye",
-        "autor": "Elzie Crisler Segar",
-        "isbn": "9788578367503",
-        "genero": "Aventura",
-        "estado": "Seminovos",
-        "preco": 40.5,
-        "quantidade": 15
-    },
-    {
         "codigo": 2,
         "titulo": "O Pequeno Príncipe - A morte da Rosa",
         "autor": "Antoine de Saint-Exupéry",

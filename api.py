@@ -242,7 +242,8 @@ def excluir_livro_api(codigo):
         "mensagem": "Livro excluído com sucesso!"
     }), 200
 
-
+print(app.url_map)
 # Iniciar o servidor da API
 if __name__ == "__main__":
     app.run(debug=True, port=5000)
+    
