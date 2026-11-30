@@ -1,4 +1,90 @@
 
+<script>
+    import { onMount } from 'svelte';
+
+    /** @type {string[]} */let generos = $state([]);
+
+/** @type {string[]} */let estados = $state([]);
+
+    let carregandoOpcoes = $state(true);
+    let erroOpcoes = $state('');
+    let mensagem = $state('');
+    let erroCadastro = $state('');
+
+    onMount(async () => {
+        try {
+            const resposta = await fetch(
+                'http://127.0.0.1:5000/opcoes'
+            );
+
+            if (!resposta.ok) {
+                throw new Error('Erro ao buscar opções.');
+            }
+
+            const opcoes = await resposta.json();
+
+            generos = opcoes.generos;
+            estados = opcoes.estados;
+
+        } catch (erro) {
+            erroOpcoes = 'Não foi possível carregar as opções do cadastro.';
+        } finally {
+            carregandoOpcoes = false;
+        }
+    });
+    /** @param {SubmitEvent} event */
+    async function cadastrarLivro(event) {
+    event.preventDefault();
+
+    mensagem = '';
+    erroCadastro = '';
+
+    const formulario = event.currentTarget;
+    if (!(formulario instanceof HTMLFormElement)) {
+    return;}
+    const dadosFormulario = new FormData(formulario);
+
+    const novoLivro = {
+        titulo: String(dadosFormulario.get('titulo') || '').trim(),
+        autor: String(dadosFormulario.get('autor') || '').trim(),
+        isbn: String(dadosFormulario.get('isbn') || '').trim(),
+        genero: String(dadosFormulario.get('genero') || ''),
+        estado: String(dadosFormulario.get('estado') || ''),
+        preco: String(dadosFormulario.get('preco') || ''),
+        quantidade: String(dadosFormulario.get('quantidade') || '')
+    };
+
+        try {
+            const resposta = await fetch(
+                'http://127.0.0.1:5000/livros',
+                {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify(novoLivro)
+                }
+            );
+
+            const resultado = await resposta.json();
+
+            if (!resposta.ok) {
+                throw new Error(resultado.erro || 'Não foi possível cadastrar o livro.');
+            }
+
+            mensagem = resultado.mensagem;
+            formulario.reset();
+
+        } catch (erro) {
+        if (erro instanceof Error) {
+            erroCadastro = erro.message;
+        } else {
+            erroCadastro = 'Ocorreu um erro ao cadastrar o livro.';
+        }
+        }
+    }
+</script>
+
 <svelte:head>
     <title>Cadastrar livro | Biblioteca São Pedro</title>
     <meta
@@ -8,6 +94,7 @@
 </svelte:head>
 
 <main class="cadastro">
+
     <header class="page-header">
         <div>
             <h1>Cadastrar livro</h1>
@@ -16,12 +103,27 @@
     </header>
 
     <section class="form-container">
+
         <div class="form-header">
             <h2>Informações do livro</h2>
             <p>Preencha os dados para cadastrar um novo exemplar.</p>
         </div>
 
-        <form onsubmit={(event) => event.preventDefault()}>
+        {#if carregandoOpcoes}
+            <p class="mensagem">Carregando opções do cadastro...</p>
+        {:else if erroOpcoes}
+            <p class="mensagem erro">{erroOpcoes}</p>
+        {/if}
+
+        {#if mensagem}
+            <p class="mensagem sucesso">{mensagem}</p>
+        {/if}
+
+        {#if erroCadastro}
+            <p class="mensagem erro">{erroCadastro}</p>
+        {/if}
+
+        <form onsubmit={cadastrarLivro}>
             <div class="form-grid">
 
                 <div class="form-group">
@@ -29,7 +131,9 @@
                     <input
                         type="text"
                         id="titulo"
+                        name="titulo"
                         placeholder="Digite o título do livro"
+                        required
                     />
                 </div>
 
@@ -38,7 +142,9 @@
                     <input
                         type="text"
                         id="autor"
+                        name="autor"
                         placeholder="Digite o nome do autor"
+                        required
                     />
                 </div>
 
@@ -47,34 +153,44 @@
                     <input
                         type="text"
                         id="isbn"
+                        name="isbn"
                         placeholder="Digite os 13 números do ISBN"
                         maxlength="13"
+                        minlength="13"
+                        pattern="[0-9]{13}"
+                        required
                     />
                 </div>
 
                 <div class="form-group">
                     <label for="genero">Gênero</label>
-                    <select id="genero">
+                    <select
+                        id="genero"
+                        name="genero"
+                        required
+                        disabled={carregandoOpcoes || !!erroOpcoes}
+                    >
                         <option value="">Selecione o gênero</option>
-                        <option value="Romance">Romance</option>
-                        <option value="Ficção Científica">Ficção Cietífica</option>
-                        <option value="Distopia">Distopia</option>
-                        <option value="Suspense/Policial">Suspense/Policial</option>
-                        <option value="Terror/Horror">Terror/Horror</option>
-                        <option value="Aventura">Aventura</option>
-                        <option value="Contos/Crônicas">Contos/Crônicas</option>
-                         <option value="Poesia">Poesia</option>
-                          <option value="HQs/Manga">Manga</option>
+
+                        {#each generos as genero}
+                            <option value={genero}>{genero}</option>
+                        {/each}
                     </select>
                 </div>
 
                 <div class="form-group">
                     <label for="estado">Estado de conservação</label>
-                    <select id="estado">
+                    <select
+                        id="estado"
+                        name="estado"
+                        required
+                        disabled={carregandoOpcoes || !!erroOpcoes}
+                    >
                         <option value="">Selecione o estado</option>
-                        <option value="Novos">Novos</option>
-                        <option value="Siminovos">Siminovos</option>
-                        <option value="Usados">Usados</option>
+
+                        {#each estados as estado}
+                            <option value={estado}>{estado}</option>
+                        {/each}
                     </select>
                 </div>
 
@@ -83,9 +199,11 @@
                     <input
                         type="number"
                         id="preco"
+                        name="preco"
                         placeholder="Ex: 35.00"
                         min="0.01"
                         step="0.01"
+                        required
                     />
                 </div>
 
@@ -94,9 +212,11 @@
                     <input
                         type="number"
                         id="quantidade"
+                        name="quantidade"
                         placeholder="Ex: 10"
                         min="0"
                         step="1"
+                        required
                     />
                 </div>
 
@@ -107,11 +227,16 @@
                     Limpar formulário
                 </button>
 
-                <button type="submit" class="btn-salvar">
+                <button
+                    type="submit"
+                    class="btn-salvar"
+                    disabled={carregandoOpcoes || !!erroOpcoes}
+                >
                     Cadastrar livro
                 </button>
             </div>
         </form>
+
     </section>
 </main>
 
@@ -219,5 +344,27 @@
 
     .btn-salvar:hover {
         background-color: var(--marrom-suave);
+    }
+
+    .btn-salvar:disabled {
+        opacity: 0.5;
+        cursor: not-allowed;
+    }
+
+    .mensagem {
+        padding: 12px 15px;
+        border-radius: 8px;
+        margin-bottom: 20px;
+        font-size: 14px;
+    }
+
+    .sucesso {
+        background-color: #e2f2e5;
+        color: #28633b;
+    }
+
+    .erro {
+        background-color: #f9e3e3;
+        color: #a12d2d;
     }
 </style>
