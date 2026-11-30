@@ -157,7 +157,6 @@
                         placeholder="Digite os 13 números do ISBN"
                         maxlength="13"
                         minlength="13"
-                        pattern="[0-9]{13}"
                         required
                     />
                 </div>
