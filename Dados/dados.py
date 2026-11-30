@@ -9,7 +9,7 @@ generos_aceitos = (
    "Aventura",
    "Contos/Crônicas",
    "Poesia",
-   "HQs"
+   "HQs/Manga"
 )
 # Estados aceitos em livros 
 estados_aceitos = (
