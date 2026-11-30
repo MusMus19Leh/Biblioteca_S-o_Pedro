@@ -9,12 +9,7 @@
 
 <main class="dashboard">
 
-    <header class="page-header">
-        <div>
-            <h1>Painel inicial</h1>
-            <p>Bem-vindo à Biblioteca São Pedro!</p>
-        </div>
-    </header>
+    <section class="hero"></section>
 
     <section class="dashboard-cards">
 
@@ -64,6 +59,16 @@
 </main>
 
 <style>
+.hero {
+    width: 100%;
+    height: 320px;
+    background-image: url('/biblioteca_sao_pedro_fundo.png');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    border-radius: 15px;
+    margin-bottom: 30px;
+}
     .dashboard {
         width: 100%;
         max-width: 1200px;
