@@ -16,7 +16,7 @@
         <nav>
             <p class="menu-title">MENU PRINCIAL</p>
 
-            <a href="/">Início</a>
+            <a href="/"class="active">Início</a>
 			<a href="/acervo">Acervo</a>
 			<a href="/cadastro">Cadastrar livro</a>
 			<a href="/vendas">Vendas</a>
@@ -24,8 +24,31 @@
         </nav>
     </aside>
     <main class="content">
-        <h1>Bem-vindo á Biblioteca São Pedro</h1>
-        <p>Gerencie seu acervo de livros em um só lugar.</p>
+        <header class="page-header">
+            <div>
+                <h1>Painel inicial</h1>
+                <p>Bem-vindo à Biblioteca São Pedro!</p>
+            </div>
+        </header>
+        <section class="dashboard-cards">
+            <div class="card">
+                <span> Total de livros</span>
+                <h2>120</h2>
+                <p>Livros cadastrados</p>
+            </div>
+
+            <div class="card">
+                <span>Estoque disponível</span>
+                <h2>350</h2>
+                <p>Exemplares no acervo</p>
+            </div>
+            
+            <div class="card">
+                <span>Vendas realizadas</span>
+                <h2>45</h2>
+                <p>Vendas registradas</p>
+            </div>
+        </section>  
     </main>     
 </div>
 
@@ -61,11 +84,10 @@ nav {
     flex-direction: column;
     gap: 12px;
 }
-nav a {
+nav a.active {
+    background-color: var(--rosa-antigo);
     color: var(--marfim);
-    text-decoration: none;
-    padding: 12px;
-    border-radius: 8px;
+    font-weight: bold;
 }
 nav a:hover {
     background-color: var(--marrom-suave);
@@ -76,5 +98,42 @@ nav a:hover {
 }
 .content h1 {
     margin-bottom: 12px;
+}
+.page-header{
+    padding-bottom: 20;
+    border-bottom: 1px solid var(--borda);
+    margin-bottom: 30px;
+}
+.page-header h1 {
+    font-size: 30px;
+    margin-bottom: 8px;
+}
+.page-header p {
+    color: var(--marrom-suave);
+    font-size: 15px;
+}
+.dashboard-cards {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 20px;
+}
+.card{
+    background-color: var(--marfim);
+    padding: 25px;
+    border-radius: 12px;
+    border: 1px solid var(--borda);
+}
+.card span{
+    color: var(--marrom-suave);
+    font-size: 14px;
+}
+.card h2{
+    font-size: 30px;
+    margin: 15px 0 8px;
+    color: var(--marrom-cafe);
+}
+.card p{
+    font-size: 13px;
+    color: var(--marrom-suave);
 }
 </style>
