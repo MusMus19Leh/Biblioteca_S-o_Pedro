@@ -347,6 +347,7 @@
                         <input
                             id="isbn"
                             type="text"
+                            oninput={(event) => console.log(event.currentTarget.value)}
                             bind:value={livroEditando.isbn}
                             maxlength="13"
                             minlength="13"
