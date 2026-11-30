@@ -14,6 +14,16 @@
             <p>Consulte e gerencie os livros cadastrados na biblioteca.</p>
         </div>
     </header>
+    
+    <div class="toolbar">
+        <input
+            type="text"
+            placeholder="Pesquisar por título, autor ou ISBN..."
+        />
+        <a href="/cadastro" class="btn-cadastrar">
+        + Cadastrar livro
+         </a>
+    </div>
 </main>
 
 <style>
