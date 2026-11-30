@@ -1,2 +1,13 @@
-<h1>Welcome to SvelteKit</h1>
-<p>Visit <a href="https://svelte.dev/docs/kit">svelte.dev/docs/kit</a> to read the documentation</p>
+
+<svelte:head>
+	<title>Biblioteca São Pedro</title>
+	<meta
+		name="description"
+		content="Sistema de gerenciamento da Biblioteca São Pedro"
+	/>
+</svelte:head>
+
+<main>
+	<h1>Biblioteca São Pedro</h1>
+	<p>Sistema de gerenciamento do acervo</p>
+</main>
