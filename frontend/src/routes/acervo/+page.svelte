@@ -349,9 +349,7 @@
                             type="text"
                             oninput={(event) => console.log(event.currentTarget.value)}
                             bind:value={livroEditando.isbn}
-                            maxlength="13"
-                            minlength="13"
-                            pattern="\d{13}"
+                            pattern="[0-9]"
                             title="Digite exatamente 13 números, sem hífen ou espaço."
                             required
                         />
