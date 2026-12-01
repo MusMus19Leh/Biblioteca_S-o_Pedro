@@ -1,4 +1,80 @@
 
+<script lang="ts">
+    import { onMount } from 'svelte';
+
+    interface Livro {
+        codigo: number;
+        titulo: string;
+        genero: string;
+        preco: number;
+        quantidade: number;
+    }
+
+    interface Opcoes {
+        generos: string[];
+    }
+
+    let livros = $state<Livro[]>([]);
+    let generos = $state<string[]>([]);
+    let carregando = $state(true);
+    let erro = $state('');
+
+    onMount(() => {
+        carregarDashboard();
+    });
+
+    async function carregarDashboard() {
+        
+    carregando = true;
+    erro = '';
+
+    try {
+        const resposta = await fetch(
+            'http://127.0.0.1:5000/livros'
+        );
+
+        if (!resposta.ok) {
+            throw new Error('Não foi possível carregar os livros.');
+        }
+
+        livros = await resposta.json();
+
+        generos = [
+            ...new Set(livros.map((livro) => livro.genero))
+        ];
+
+    } catch (falha) {
+        erro = falha instanceof Error
+            ? falha.message
+            : 'Erro ao carregar o dashboard.';
+    } finally {
+        carregando = false;
+    }
+
+    }
+    let totalLivros = $derived(livros.length);
+
+    let totalEstoque = $derived(
+        livros.reduce(
+            (total, livro) => total + Number(livro.quantidade),
+            0
+        )
+    );
+
+    let estoqueBaixo = $derived(
+        livros.filter((livro) => livro.quantidade <= 2).length
+    );
+
+    let livrosPorGenero = $derived(
+        generos.map((genero) => ({
+            nome: genero,
+            quantidade: livros.filter(
+                (livro) => livro.genero === genero
+            ).length
+        }))
+    );
+</script>
+
 <svelte:head>
     <title>Início | Biblioteca São Pedro</title>
     <meta
@@ -16,50 +92,67 @@
         </div>
     </header>
 
-    <section class="dashboard-cards">
+    {#if carregando}
 
-        <div class="card">
-            <span>Total de livros</span>
-            <h2>120</h2>
-            <p>Livros cadastrados</p>
+        <p class="feedback">Carregando informações do acervo...</p>
+
+    {:else if erro}
+
+        <div class="feedback erro">
+            {erro}
+            <button onclick={carregarDashboard}>Tentar novamente</button>
         </div>
 
-        <div class="card">
-            <span>Estoque disponível</span>
-            <h2>350</h2>
-            <p>Exemplares no acervo</p>
-        </div>
+    {:else}
 
-        <div class="card">
-            <span>Vendas realizadas</span>
-            <h2>45</h2>
-            <p>Vendas registradas</p>
-        </div>
+        <section class="dashboard-cards">
 
-    </section>
-
-    <section class="recent-activities">
-
-        <h2>Atividades recentes</h2>
-        <p>Acompanhe as últimas movimentações da biblioteca.</p>
-
-        <div class="activity">
-            <div>
-                <h3>Cadastro de livro</h3>
-                <p>Um novo livro foi adicionado ao acervo.</p>
+            <div class="card">
+                <span>Total de livros</span>
+                <h2>{totalLivros}</h2>
+                <p>Livros cadastrados</p>
             </div>
-            <span>Exemplo</span>
-        </div>
 
-        <div class="activity">
-            <div>
-                <h3>Registro de venda</h3>
-                <p>Uma venda foi registrada no sistema.</p>
+            <div class="card">
+                <span>Estoque disponível</span>
+                <h2>{totalEstoque}</h2>
+                <p>Exemplares no acervo</p>
             </div>
-            <span>Exemplo</span>
-        </div>
 
-    </section>
+            <div class="card">
+                <span>Estoque baixo</span>
+                <h2>{estoqueBaixo}</h2>
+                <p>Livros com 2 ou menos unidades</p>
+            </div>
+
+        </section>
+
+        <section class="recent-activities">
+
+            <h2>Resumo do acervo</h2>
+            <p>Quantidade de livros cadastrados por gênero.</p>
+
+            {#each livrosPorGenero as item}
+                <div class="activity">
+                    <div>
+                        <h3>{item.nome}</h3>
+                        <p>Livros cadastrados nesta categoria.</p>
+                    </div>
+
+                    <span>
+                        {item.quantidade}
+                        {item.quantidade === 1 ? 'livro' : 'livros'}
+                    </span>
+                </div>
+            {/each}
+
+            {#if generos.length === 0}
+                <p class="feedback">Nenhum gênero disponível.</p>
+            {/if}
+
+        </section>
+
+    {/if}
 
 </main>
 
@@ -162,4 +255,32 @@
         font-size: 12px;
         font-weight: bold;
     }
+
+    .feedback {
+        color: var(--marrom-suave);
+        padding: 20px;
+        text-align: center;
+    }
+
+    .erro {
+        color: #a33;
+    }
+
+    .erro button {
+        display: block;
+        margin: 12px auto 0;
+        padding: 8px 16px;
+        border: 1px solid var(--borda);
+        border-radius: 8px;
+        background-color: var(--marfim);
+        color: var(--marrom-cafe);
+        cursor: pointer;
+    }
+
+    @media (max-width: 768px) {
+        .dashboard-cards {
+            grid-template-columns: 1fr;
+        }
+    }
 </style>
+

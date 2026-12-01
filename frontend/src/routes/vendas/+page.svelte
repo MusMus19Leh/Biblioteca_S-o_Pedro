@@ -1,4 +1,160 @@
 
+<script lang="ts">
+    import { onMount } from 'svelte';
+
+    interface Livro {
+        codigo: number;
+        titulo: string;
+        autor: string;
+        preco: number;
+        quantidade: number;
+        estado: string;
+    }
+
+    interface ResultadoVenda {
+        mensagem?: string;
+        erro?: string;
+        livro?: string;
+        quantidade_vendida?: number;
+        preco_unitario?: number;
+        valor_total?: number;
+        estoque_restante?: number;
+    }
+
+    let livros = $state<Livro[]>([]);
+    let codigoSelecionado = $state('');
+    let quantidade = $state(1);
+    let carregando = $state(true);
+    let erro = $state('');
+    let mensagem = $state('');
+    let processando = $state(false);
+
+    let desconto = $derived(0);
+
+    let livroSelecionado = $derived(
+        livros.find(
+            (livro) => livro.codigo === Number(codigoSelecionado)
+        )
+    );
+
+    let preco = $derived(livroSelecionado?.preco ?? 0);
+
+    let total = $derived(
+        Math.max(0, preco * quantidade - desconto)
+    );
+
+    let estoqueDisponivel = $derived(
+        livroSelecionado?.quantidade ?? 0
+    );
+
+    onMount(() => {
+        carregarLivros();
+    });
+
+    async function carregarLivros() {
+        carregando = true;
+        erro = '';
+
+        try {
+            const resposta = await fetch(
+                'http://127.0.0.1:5000/livros'
+            );
+
+            if (!resposta.ok) {
+                throw new Error('Não foi possível carregar os livros.');
+            }
+
+            livros = await resposta.json();
+        } catch (falha) {
+            erro = falha instanceof Error
+                ? falha.message
+                : 'Erro ao carregar o acervo.';
+        } finally {
+            carregando = false;
+        }
+    }
+
+    async function registrarVenda(event: SubmitEvent) {
+        event.preventDefault();
+
+        mensagem = '';
+        erro = '';
+
+        if (!livroSelecionado) {
+            erro = 'Selecione um livro.';
+            return;
+        }
+
+        if (
+            !Number.isInteger(quantidade) ||
+            quantidade <= 0
+        ) {
+            erro = 'Informe uma quantidade válida.';
+            return;
+        }
+
+        if (quantidade > estoqueDisponivel) {
+            erro = 'Quantidade maior que o estoque disponível.';
+            return;
+        }
+
+        processando = true;
+
+        try {
+            const resposta = await fetch(
+                'http://127.0.0.1:5000/vendas',
+                {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        codigo: livroSelecionado.codigo,
+                        quantidade: quantidade
+                    })
+                }
+            );
+
+            const resultado: ResultadoVenda = await resposta.json();
+
+            if (!resposta.ok) {
+                throw new Error(
+                    resultado.erro || 'Não foi possível registrar a venda.'
+                );
+            }
+
+            mensagem =
+                `Venda registrada! Total: ${formatarMoeda(resultado.valor_total ?? 0)}. ` +
+                `Estoque restante: ${resultado.estoque_restante}.`;
+
+            await carregarLivros();
+
+            codigoSelecionado = '';
+            quantidade = 1;
+        } catch (falha) {
+            erro = falha instanceof Error
+                ? falha.message
+                : 'Ocorreu um erro ao registrar a venda.';
+        } finally {
+            processando = false;
+        }
+    }
+
+    function limparFormulario() {
+        codigoSelecionado = '';
+        quantidade = 1;
+        erro = '';
+        mensagem = '';
+    }
+
+    function formatarMoeda(valor: number) {
+        return valor.toLocaleString('pt-BR', {
+            style: 'currency',
+            currency: 'BRL'
+        });
+    }
+</script>
+
 <svelte:head>
     <title>Vendas | Biblioteca São Pedro</title>
     <meta
@@ -21,47 +177,73 @@
             <p>Preencha os dados para registrar uma nova venda.</p>
         </div>
 
-        <form onsubmit={(event) => event.preventDefault()}>
+        <form onsubmit={registrarVenda}>
             <div class="form-grid">
 
                 <div class="form-group">
                     <label for="livro">Livro</label>
-                    <select id="livro">
+
+                    <select
+                        id="livro"
+                        bind:value={codigoSelecionado}
+                        required
+                    >
                         <option value="">Selecione um livro</option>
-                        <option value="1">Exemplo de livro</option>
+
+                        {#each livros as livro}
+                            <option
+                                value={String(livro.codigo)}
+                                disabled={livro.quantidade === 0}
+                            >
+                                {livro.titulo} — Estoque: {livro.quantidade}
+                            </option>
+                        {/each}
                     </select>
+
+                    {#if carregando}
+                        <small>Carregando livros...</small>
+                    {:else if livros.length === 0}
+                        <small>Nenhum livro cadastrado.</small>
+                    {/if}
                 </div>
 
                 <div class="form-group">
                     <label for="quantidade">Quantidade</label>
+
                     <input
                         type="number"
                         id="quantidade"
-                        placeholder="Digite a quantidade"
+                        bind:value={quantidade}
                         min="1"
+                        max={estoqueDisponivel}
                         step="1"
+                        required
                     />
+
+                    {#if livroSelecionado}
+                        <small>Disponível: {estoqueDisponivel} unidade(s)</small>
+                    {/if}
                 </div>
 
                 <div class="form-group">
                     <label for="preco">Preço unitário (R$)</label>
+
                     <input
-                        type="number"
+                        type="text"
                         id="preco"
-                        placeholder="Ex: 35.00"
-                        min="0.01"
-                        step="0.01"
+                        value={formatarMoeda(preco)}
+                        readonly
                     />
                 </div>
 
                 <div class="form-group">
                     <label for="desconto">Desconto (R$)</label>
+
                     <input
-                        type="number"
+                        type="text"
                         id="desconto"
-                        placeholder="Ex: 0.00"
-                        min="0"
-                        step="0.01"
+                        value={formatarMoeda(desconto)}
+                        readonly
                     />
                 </div>
 
@@ -70,17 +252,33 @@
             <div class="sale-summary">
                 <div>
                     <span>Valor total da venda</span>
-                    <h2>R$ 0,00</h2>
+                    <h2>{formatarMoeda(total)}</h2>
                 </div>
             </div>
 
+            {#if erro}
+                <p class="feedback erro">{erro}</p>
+            {/if}
+
+            {#if mensagem}
+                <p class="feedback sucesso">{mensagem}</p>
+            {/if}
+
             <div class="form-actions">
-                <button type="reset" class="btn-limpar">
+                <button
+                    type="button"
+                    class="btn-limpar"
+                    onclick={limparFormulario}
+                >
                     Limpar formulário
                 </button>
 
-                <button type="submit" class="btn-salvar">
-                    Confirmar venda
+                <button
+                    type="submit"
+                    class="btn-salvar"
+                    disabled={processando || carregando || !livroSelecionado}
+                >
+                    {processando ? 'Registrando...' : 'Confirmar venda'}
                 </button>
             </div>
         </form>
@@ -173,6 +371,11 @@
         border-color: var(--rosa-antigo);
     }
 
+    .form-group small {
+        color: var(--marrom-suave);
+        font-size: 12px;
+    }
+
     .sale-summary {
         background-color: var(--amarelo-creme);
         border: 1px solid var(--borda);
@@ -228,5 +431,41 @@
 
     .btn-salvar:hover {
         background-color: var(--marrom-suave);
+    }
+
+    .btn-salvar:disabled {
+        opacity: 0.6;
+        cursor: not-allowed;
+    }
+
+    .feedback {
+        padding: 12px;
+        border-radius: 8px;
+        margin-top: 18px;
+        font-size: 14px;
+    }
+
+    .erro {
+        background-color: #f8dddd;
+        color: #842929;
+    }
+
+    .sucesso {
+        background-color: #dcefdc;
+        color: #245c2c;
+    }
+
+    @media (max-width: 650px) {
+        .form-grid {
+            grid-template-columns: 1fr;
+        }
+
+        .form-container {
+            padding: 20px;
+        }
+
+        .form-actions {
+            flex-direction: column;
+        }
     }
 </style>

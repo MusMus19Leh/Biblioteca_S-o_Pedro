@@ -242,6 +242,80 @@ def excluir_livro_api(codigo):
         "mensagem": "Livro excluído com sucesso!"
     }), 200
 
+
+# Registrar uma venda
+@app.route("/vendas", methods=["POST"])
+def registrar_venda_api():
+
+    dados = request.get_json(silent=True)
+
+    if not isinstance(dados, dict):
+        return jsonify({"erro": "Dados inválidos."}), 400
+
+    codigo = dados.get("codigo")
+    quantidade = dados.get("quantidade")
+
+    # Validar código
+    try:
+        if isinstance(codigo, bool):
+            raise ValueError
+
+        codigo = int(codigo)
+
+    except (ValueError, TypeError):
+        return jsonify({"erro": "Código do livro inválido."}), 400
+
+    # Validar quantidade
+    try:
+        if isinstance(quantidade, bool):
+            raise ValueError
+
+        quantidade = int(quantidade)
+
+        if quantidade <= 0:
+            return jsonify({
+                "erro": "A quantidade vendida deve ser maior que zero."
+            }), 400
+
+    except (ValueError, TypeError):
+        return jsonify({"erro": "Quantidade inválida."}), 400
+
+    # Procurar o livro
+    livro = next(
+        (item for item in acervo_livros if item["codigo"] == codigo),
+        None
+    )
+
+    if livro is None:
+        return jsonify({"erro": "Livro não encontrado."}), 404
+
+    # Verificar estoque
+    if livro["quantidade"] == 0:
+        return jsonify({"erro": "Livro sem estoque."}), 400
+
+    if quantidade > livro["quantidade"]:
+        return jsonify({"erro": "Estoque insuficiente."}), 400
+
+    # Calcular valor da venda
+    preco_unitario = livro["preco"]
+    valor_total = preco_unitario * quantidade
+
+    # Atualizar estoque
+    livro["quantidade"] -= quantidade
+
+    # Salvar acervo atualizado
+    salvar_acervo(acervo_livros)
+
+    return jsonify({
+        "mensagem": "Venda registrada com sucesso!",
+        "livro": livro["titulo"],
+        "quantidade_vendida": quantidade,
+        "preco_unitario": preco_unitario,
+        "valor_total": valor_total,
+        "estoque_restante": livro["quantidade"]
+    }), 200
+
+print("ROTAS REGISTRADAS")
 print(app.url_map)
 # Iniciar o servidor da API
 if __name__ == "__main__":
